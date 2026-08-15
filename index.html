@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动物连连看 · 会动会叫 · 发明灵感实现</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🐾 动物连连看</h1>
+    <p class="subtitle">发明灵感实现：会动的动物图案 · 不同姿态识别 · 消除即填补 · 过关解锁新动物叫声</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="stats">
+        <div class="stat"><span class="label">关卡</span><span id="level">1</span></div>
+        <div class="stat"><span class="label">时间</span><span id="time">75s</span></div>
+        <div class="stat"><span class="label">消除</span><span id="progress">0/11</span></div>
+        <div class="stat"><span class="label">得分</span><span id="score">0</span></div>
+        <div class="stat"><span class="label">连击</span><span id="combo">—</span></div>
+      </div>
+      <div class="controls">
+        <button id="hintBtn" title="自动找出一对同种动物">💡 提示 <span id="hintCount">3</span></button>
+        <button id="shuffleBtn" title="打乱棋盘上的动物">🔀 洗牌 <span id="shuffleCount">3</span></button>
+        <button id="soundBtn" title="音效开关">🔊</button>
+        <button id="restartBtn">🔄 重新开始</button>
+      </div>
+    </div>
+
+    <!-- 动物图鉴：随关卡解锁 -->
+    <div id="speciesBar" class="species-bar"></div>
+
+    <div class="board-wrap">
+      <div id="board" class="board"></div>
+    </div>
+
+    <p class="legend">
+      同一动物的<b>不同姿态</b>（翻转、倾斜、不停晃动）都能配对 —— 认出同一种就点掉！<br>
+      不限拐弯、不用连线；消除后<b>新动物掉落填补</b>，棋盘永远是满的。<br>
+      每过一关<b>解锁一种新动物和它的特征叫声</b> 🎵，3 秒内连续消除触发连击加分！
+    </p>
+  </main>
+
+  <!-- 过关 / 时间到 弹窗 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modalTitle">🎉 过关！</h2>
+      <div id="stars" class="stars"></div>
+      <div id="unlock" class="unlock hidden">
+        <div class="unlock-emoji" id="unlockEmoji">🐮</div>
+        <div class="unlock-name" id="unlockName">牛</div>
+        <div class="unlock-note">新动物叫声已解锁！</div>
+        <button id="playCallBtn">🔊 听它的叫声</button>
+      </div>
+      <div class="modal-stats">
+        <div>本关评价<span id="finalScore">⭐</span></div>
+        <div>剩余时间<span id="finalTime">0s</span></div>
+        <div>总得分<span id="finalTotal">0</span></div>
+      </div>
+      <div class="modal-buttons">
+        <button id="againBtn">下一关 ➜</button>
+        <button id="closeBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
